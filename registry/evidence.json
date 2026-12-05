@@ -10,5 +10,30 @@
     "conclusion": "success",
     "production_qualified": false
   },
-  "limitations": "Bounded local qualification; competitor parity, public deployment, customer acceptance and revenue not established."
+  "limitations": "Bounded local qualification; competitor parity, public deployment, customer acceptance and revenue not established.",
+  "cross_client": {
+    "source_sha": "8a9245de2e82e400e6b560f1bbb5cf512f6cdd3c",
+    "run_id": "47511639461",
+    "run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/47511639461",
+    "conclusion": "success",
+    "implementations": [
+      "PyEVM 0.12.1b1",
+      "Anvil 1.3.1"
+    ],
+    "cases": [
+      {
+        "name": "transfer",
+        "status": 1,
+        "gas_used": 21000,
+        "recipient_delta": 123
+      },
+      {
+        "name": "revert",
+        "status": 0,
+        "gas_used": 21006
+      }
+    ],
+    "divergences": 0,
+    "limitations": "Two local cases; PyEVM observed baseline rather than official execution-spec expected results. Not a full client or fork qualification."
+  }
 }

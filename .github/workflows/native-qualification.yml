@@ -1,0 +1,45 @@
+name: Native EVM execution receipt qualification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated EVM test backend
+        run: python -m pip install "eth-tester==0.13.0b1" "py-evm==0.12.1b1"
+      - name: Execute transfer and verify receipt arithmetic
+        run: |
+          python - <<'PY'
+          import json,pathlib,importlib.metadata
+          from eth_tester import EthereumTester, PyEVMBackend
+          from engine import analyze
+          t=EthereumTester(PyEVMBackend())
+          a,b=t.get_accounts()[:2]
+          before=t.get_balance(b)
+          tx=t.send_transaction({"from":a,"to":b,"value":123,"gas":21000})
+          r=t.get_transaction_receipt(tx)
+          assert t.get_balance(b)-before==123 and r["status"]==1
+          report=analyze({"expected_tx":tx,"receipt":{"transactionHash":r["transaction_hash"],"status":hex(r["status"]),"gasUsed":hex(r["gas_used"]),"effectiveGasPrice":hex(r["effective_gas_price"])}})
+          assert report["transaction_matches"] and report["execution_success"] and report["execution_gas_fee_wei"]==r["gas_used"]*r["effective_gas_price"]
+          pathlib.Path("native-receipt.json").write_text(json.dumps({"mode":"isolated PyEVM execution; one client only","backend":importlib.metadata.version("py-evm"),"transaction":tx,"block":r["block_number"],"recipient_delta":123,"report":report},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-receipt
+          path: |
+            native-receipt.*
+            upstream-download.sha256
+            upstream-image.json

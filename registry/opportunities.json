@@ -1,0 +1,96 @@
+{
+  "schema": "specialist.opportunity-registry.v1",
+  "stream": "ETHEREUM-ENGINEERING",
+  "as_of": "2026-12-05",
+  "records": [
+    {
+      "id": "eth-esp",
+      "name": "Ethereum Foundation ESP",
+      "source_url": "https://esp.ethereum.foundation/",
+      "type": "grant",
+      "status": "window_unconfirmed",
+      "next_action": "Pitch reusable test public good",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "eth-guild",
+      "name": "Protocol Guild",
+      "source_url": "https://protocol-guild.readthedocs.io/en/latest/01-membership.html",
+      "type": "community",
+      "status": "membership_not_open_grant",
+      "next_action": "Earn sustained core contribution",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "eth-bounty",
+      "name": "Ethereum protocol bug bounty",
+      "source_url": "https://ethereum.org/bug-bounty/",
+      "type": "bounty",
+      "status": "scope_recheck",
+      "next_action": "Local authorized test and responsible report",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "op-build",
+      "name": "Optimism build funding",
+      "source_url": "https://www.optimism.io/build",
+      "type": "grant",
+      "status": "window_unconfirmed",
+      "next_action": "Verify active call",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "arb-grants",
+      "name": "Arbitrum grants",
+      "source_url": "https://arbitrum.foundation/grants",
+      "type": "grant",
+      "status": "directory_window_unconfirmed",
+      "next_action": "Verify exact active program",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "base-fund",
+      "name": "Base Ecosystem Fund",
+      "source_url": "https://www.base.org/ecosystem-fund",
+      "type": "investment",
+      "status": "fund_verified_not_grant",
+      "next_action": "Match genuine product",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "ethglobal",
+      "name": "ETHGlobal events",
+      "source_url": "https://ethglobal.com/events",
+      "type": "hackathon",
+      "status": "next_event_unconfirmed",
+      "next_action": "Select future event",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "wormhole-job",
+      "name": "Wormhole Labs Full-Stack Blockchain Engineer",
+      "source_url": "https://jobs.ashbyhq.com/wormholelabs/1f13ccfb-be18-46e7-9b9f-52f7f343c4d9",
+      "type": "job",
+      "status": "listing_found_recheck",
+      "next_action": "Show EVM and cross-chain integration",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    }
+  ],
+  "notes": "Dated research records, not independently refreshed job/award availability; no inferred customer, revenue or grant award."
+}

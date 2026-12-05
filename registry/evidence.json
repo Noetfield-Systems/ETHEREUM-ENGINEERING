@@ -1,0 +1,14 @@
+{
+  "schema": "specialist.evidence.v2",
+  "as_of": "2026-12-05",
+  "native": {
+    "title": "Native PyEVM qualification",
+    "scope": "Executed a local EVM transfer and checked recipient balance, receipt identity and fee arithmetic; one client only.",
+    "source_sha": "ffaad089b1308f81ab92ef51ba92b8db56a0c79f",
+    "run_id": "47510862873",
+    "run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/47510862873",
+    "conclusion": "success",
+    "production_qualified": false
+  },
+  "limitations": "Bounded local qualification; competitor parity, public deployment, customer acceptance and revenue not established."
+}

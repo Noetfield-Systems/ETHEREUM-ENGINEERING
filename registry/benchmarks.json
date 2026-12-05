@@ -1,0 +1,40 @@
+{
+  "schema": "specialist.benchmark.v2",
+  "as_of": "2026-12-05",
+  "references": [
+    {
+      "name": "Execution Specs",
+      "url": "https://steel.ethereum.foundation/docs/execution-specs/filling_tests/",
+      "capability": "Fill-consume reference and differential testing",
+      "measured_parity": null
+    },
+    {
+      "name": "Hive",
+      "url": "https://github.com/ethereum/hive",
+      "capability": "Client integration harness",
+      "measured_parity": null
+    },
+    {
+      "name": "Geth",
+      "url": "https://github.com/ethereum/go-ethereum",
+      "capability": "Client implementation",
+      "measured_parity": null
+    },
+    {
+      "name": "Reth",
+      "url": "https://github.com/paradigmxyz/reth",
+      "capability": "Client implementation",
+      "measured_parity": null
+    },
+    {
+      "name": "Foundry",
+      "url": "https://github.com/foundry-rs/foundry",
+      "capability": "Contract tests",
+      "measured_parity": null
+    }
+  ],
+  "acceptance_metrics": "Case coverage by fork, missing outcomes, divergent fields, independently reproducible bugs, false positives; runtime and fixture version recorded.",
+  "icp": "Execution client and L2 engineering teams; EVM infrastructure vendors with fork compatibility or transaction regression; contract product teams with real integration milestones.",
+  "offer_hypothesis": "Scoped EVM integration and release regression sprint, US$2,490 hypothesis; funded fixture contributions and maintainer work separately.",
+  "upstream_acceptance": "not_run"
+}

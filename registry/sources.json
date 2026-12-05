@@ -1,0 +1,86 @@
+{
+  "schema": "specialist.source-registry.v1",
+  "stream": "ETHEREUM-ENGINEERING",
+  "as_of": "2026-12-05",
+  "sources": [
+    {
+      "name": "Execution specs",
+      "url": "https://github.com/ethereum/execution-specs",
+      "kind": "upstream",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Geth",
+      "url": "https://github.com/ethereum/go-ethereum",
+      "kind": "upstream",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Reth",
+      "url": "https://github.com/paradigmxyz/reth",
+      "kind": "upstream",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Ethereum ESP",
+      "url": "https://esp.ethereum.foundation/",
+      "kind": "grant; verify current call",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Protocol Guild",
+      "url": "https://protocol-guild.readthedocs.io/en/latest/01-membership.html",
+      "kind": "membership; not open grant",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Arbitrum grants",
+      "url": "https://arbitrum.foundation/grants",
+      "kind": "verify intake",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Ethereum JSON-RPC",
+      "url": "https://ethereum.org/developers/apis/json-rpc/",
+      "kind": "reference",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    }
+  ],
+  "commercial": {
+    "buyer": "Ethereum and L2 protocol teams, EVM software vendors and token infrastructure providers",
+    "offer_hypothesis": "EVM integration and invariant regression engineering; upstream test contribution and funded public-good work separately.",
+    "status": "unqualified",
+    "collected_usd": null
+  },
+  "workstreams": [
+    {
+      "id": "W01",
+      "objective": "Pin execution-spec fixtures; reproduce identical state-transition cases on selected client revisions.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W02",
+      "objective": "Add Foundry invariant tests and cross-client receipts for an authorized integration.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W03",
+      "objective": "Submit precise upstream issue/test improvements and quote paid EVM engineering only for a real scope.",
+      "status": "proposed_not_dispatched"
+    }
+  ]
+}

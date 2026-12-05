@@ -1,0 +1,35 @@
+name: Cross-client native execution
+on:
+  push:
+    branches: [main]
+    paths: ['labs/cross_client.py', '.github/workflows/cross-client.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "eth-tester==0.13.0b1" "py-evm==0.12.1b1"
+      - name: Obtain versioned Anvil
+        run: |
+          mkdir -p /tmp/foundry
+          curl -fsSL --retry 2 https://github.com/foundry-rs/foundry/releases/download/v1.3.1/foundry_v1.3.1_linux_amd64.tar.gz -o /tmp/foundry.tar.gz
+          sha256sum /tmp/foundry.tar.gz > upstream-download.sha256
+          tar xzf /tmp/foundry.tar.gz -C /tmp/foundry
+          echo /tmp/foundry >> "$GITHUB_PATH"
+      - run: PYTHONPATH=. python labs/cross_client.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-client-receipt
+          path: |
+            cross-client-receipt.json
+            upstream-download.sha256

@@ -1,0 +1,50 @@
+{
+  "expected": [
+    {
+      "fork": "Cancun",
+      "case": "c1",
+      "outcome": {
+        "status": "success",
+        "gas": 21000
+      }
+    },
+    {
+      "fork": "Cancun",
+      "case": "c2",
+      "outcome": {
+        "status": "revert",
+        "gas": 22000
+      }
+    }
+  ],
+  "clients": [
+    {
+      "name": "fixture-a",
+      "revision": "a",
+      "results": [
+        {
+          "fork": "Cancun",
+          "case": "c1",
+          "outcome": {
+            "status": "success",
+            "gas": 21000
+          }
+        }
+      ]
+    },
+    {
+      "name": "fixture-b",
+      "revision": "b",
+      "results": [
+        {
+          "fork": "Cancun",
+          "case": "c1",
+          "outcome": {
+            "status": "success",
+            "gas": 21001
+          }
+        }
+      ]
+    }
+  ]
+}

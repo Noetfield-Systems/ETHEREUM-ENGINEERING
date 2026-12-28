@@ -37,7 +37,7 @@
     "limitations": "Two local cases; PyEVM observed baseline rather than official execution-spec expected results. Not a full client or fork qualification."
   },
   "official_eels_cross_client": {
-    "status": "hive_cli_flag_corrected_retry_pending",
+    "status": "hive_working_directory_corrected_retry_pending",
     "pull_request": 3,
     "source_sha": "19cd2ef2e429d6daf57cc54110c9300aba691ba6",
     "workflow_run_id": "52314902701",
@@ -54,7 +54,7 @@
       "test_logs_follow_reorg",
       "test_tx_reorg_shared_dropped_postponed_added"
     ],
-    "limitations": "No client execution has been completed. The first two attempts failed in harness setup before simulator execution (relative binary output path; then unsupported --logdir flag). A corrected retry is required; neither attempt is parity evidence or a client divergence.",
+    "limitations": "No client execution has been completed. The first three attempts failed before client fixture execution due to runner path, Hive CLI flag and Hive working-directory mistakes. The latest revision addresses these harness errors; retry and artifact inspection remain required.",
     "attempts": [
       {
         "workflow_run_id": "52314902701",
@@ -75,8 +75,18 @@
         "artifact_id": "18059335922",
         "artifact_sha256": "f4c8cb0a39ff3d9f71bae48100510d6b3daa3df05f181485f7844fbbd99a2f50",
         "detail": "Hive compiled and launched, then rejected --logdir; this pinned Hive revision uses --results-root. No simulator or client fixture tests ran."
+      },
+      {
+        "workflow_run_id": "52316032607",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316032607",
+        "conclusion": "failure",
+        "failure_class": "hive_repository_working_directory_missing_build_context",
+        "exit_code": 1,
+        "artifact_id": "18058512084",
+        "artifact_sha256": "9ae3c188c43e478031c4867f51d4f2ae86aa608c5ee67fd11af50254a4c9c215",
+        "detail": "Hive compiled and accepted its CLI flags, then could not resolve the clients/ directory because it was invoked from the product repository rather than the pinned Hive repository root. No client containers or EELS fixtures ran."
       }
     ],
-    "harness_fix_commit": "471b72ac33e47596d74f36de1415c7716820acf8"
+    "harness_fix_commit": "a3801459b6ce9ca6f74187720c91f96e065b0c4c"
   }
 }

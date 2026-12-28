@@ -1,0 +1,20 @@
+{
+  "schema": "ethereum-engineering.differential-report.v1",
+  "status": "not_run",
+  "fixture_id": null,
+  "fork": null,
+  "expected_source": null,
+  "clients": [],
+  "classification": "not_run",
+  "field_comparisons": [],
+  "missing_outputs": [],
+  "unexpected_outputs": [],
+  "allowed_alternatives": [],
+  "candidate_divergences": [],
+  "minimal_reproducer": null,
+  "limitations": [
+    "Populate only from actual execution artifacts.",
+    "A successful process exit is not by itself proof that all expected fields were checked.",
+    "Do not claim general client parity from a bounded fixture subset."
+  ]
+}

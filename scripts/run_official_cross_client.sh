@@ -11,7 +11,7 @@ EELS_RELEASE="v21.0.3"
 GETH_RELEASE="v1.17.12"
 RETH_RELEASE="v2.12.1"
 SIMULATOR="ethereum/eels/consume-reorg"
-TEST_PATTERN="${HIVE_TEST_PATTERN:-.*reorg.*/.*(test_fcu_rewind_to_canonical_ancestor_above_finalized|test_logs_follow_reorg|test_tx_reorg_shared_dropped_postponed_added)}"
+TEST_PATTERN="${HIVE_TEST_PATTERN:-.*/.*(test_fcu_rewind_to_canonical_ancestor_above_finalized|test_logs_follow_reorg|test_tx_reorg_shared_dropped_postponed_added)}"
 SIM_TIME_LIMIT="${HIVE_SIM_TIME_LIMIT:-20m}"
 
 mkdir -p "$OUT/logs"

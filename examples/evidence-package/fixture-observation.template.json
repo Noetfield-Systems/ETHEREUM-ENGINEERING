@@ -1,0 +1,35 @@
+{
+  "schema": "ethereum-engineering.fixture-observation.v1",
+  "status": "not_run",
+  "fixture": {
+    "id": null,
+    "source_path": null,
+    "source_sha256": null,
+    "fork": null,
+    "input_sha256": null
+  },
+  "client": {
+    "name": null,
+    "release": null,
+    "source_commit": null,
+    "image_digest": null
+  },
+  "execution": {
+    "command": null,
+    "started_at_utc": null,
+    "finished_at_utc": null,
+    "process_exit_code": null,
+    "timeout": false
+  },
+  "expected": {
+    "source": null,
+    "fields": {}
+  },
+  "actual": {
+    "fields": {},
+    "raw_log_path": null,
+    "receipt_path": null,
+    "state_root": null
+  },
+  "notes": []
+}

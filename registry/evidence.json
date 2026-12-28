@@ -1,6 +1,6 @@
 {
   "schema": "specialist.evidence.v2",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-28",
   "native": {
     "title": "Native PyEVM qualification",
     "scope": "Executed a local EVM transfer and checked recipient balance, receipt identity and fee arithmetic; one client only.",
@@ -35,5 +35,99 @@
     ],
     "divergences": 0,
     "limitations": "Two local cases; PyEVM observed baseline rather than official execution-spec expected results. Not a full client or fork qualification."
+  },
+  "official_eels_cross_client": {
+    "status": "filter_corrected_and_fail_closed_guard_added",
+    "pull_request": 3,
+    "source_sha": "19cd2ef2e429d6daf57cc54110c9300aba691ba6",
+    "workflow_run_id": "52314902701",
+    "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52314902701",
+    "conclusion": null,
+    "implementations": [
+      "Geth v1.17.12",
+      "Reth v2.12.1"
+    ],
+    "execution_specs": "tests@v21.0.3",
+    "hive_commit": "28abc34dfd2a8199560f0faee3a847a411b88ab4",
+    "selected_cases": [
+      "test_fcu_rewind_to_canonical_ancestor_above_finalized",
+      "test_logs_follow_reorg",
+      "test_tx_reorg_shared_dropped_postponed_added"
+    ],
+    "limitations": "No official fixture has yet been executed against either client. Three apparently successful CI runs were false greens: pytest selected zero tests (832 collected). The runner now uses a suite/test-ID filter and fails closed on zero selection or missing positive pytest pass summary. A new qualifying run and artifact readback are required.",
+    "attempts": [
+      {
+        "workflow_run_id": "52314902701",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52314902701",
+        "conclusion": "failure",
+        "failure_class": "harness_path_error_before_hive_execution",
+        "exit_code": 127,
+        "artifact_id": "18058577395",
+        "artifact_sha256": "a8b8c1975e33af3b26258bf0909c1702bbbc66500dd5d7030994140057d29e09",
+        "detail": "go build output path was relative and resolved from within the pinned Hive source directory; Hive was not launched and no client fixture results were generated."
+      },
+      {
+        "workflow_run_id": "52315875574",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52315875574",
+        "conclusion": "failure",
+        "failure_class": "unsupported_hive_cli_flag_before_simulator_execution",
+        "exit_code": 2,
+        "artifact_id": "18059335922",
+        "artifact_sha256": "f4c8cb0a39ff3d9f71bae48100510d6b3daa3df05f181485f7844fbbd99a2f50",
+        "detail": "Hive compiled and launched, then rejected --logdir; this pinned Hive revision uses --results-root. No simulator or client fixture tests ran."
+      },
+      {
+        "workflow_run_id": "52316032607",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316032607",
+        "conclusion": "failure",
+        "failure_class": "hive_repository_working_directory_missing_build_context",
+        "exit_code": 1,
+        "artifact_id": "18058512084",
+        "artifact_sha256": "9ae3c188c43e478031c4867f51d4f2ae86aa608c5ee67fd11af50254a4c9c215",
+        "detail": "Hive compiled and accepted its CLI flags, then could not resolve the clients/ directory because it was invoked from the product repository rather than the pinned Hive repository root. No client containers or EELS fixtures ran."
+      }
+    ],
+    "harness_fix_commit": "375bfd5fc99758b52a237e943c153f3e7e67d8f3",
+    "false_green_attempts": [
+      {
+        "workflow_run_id": "52316173825",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316173825",
+        "conclusion": "success",
+        "classification": "zero_tests_executed_false_green",
+        "pytest_collected": 832,
+        "pytest_selected": 0,
+        "pytest_summary": "no tests ran in 0.07s",
+        "hive_summary": "suites=0 tests=0 failed=0",
+        "artifact_id": "18059855269",
+        "artifact_sha256": "88dc219f16428f8513491fcb38a2c168607e7d367b50f9696f35dd4e9a956693",
+        "detail": "The workflow and simulator returned exit 0 despite selecting zero pytest items. No fixture was executed against either client."
+      },
+      {
+        "workflow_run_id": "52316206389",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316206389",
+        "conclusion": "success",
+        "classification": "zero_tests_executed_false_green",
+        "pytest_collected": 832,
+        "pytest_selected": 0,
+        "pytest_summary": "no tests ran in 0.08s",
+        "hive_summary": "suites=0 tests=0 failed=0",
+        "artifact_id": "18060195063",
+        "artifact_sha256": "ec39a9e4158846b78307500c498126257da1eb50ec7f0dba646988b3aa75ccd5",
+        "detail": "The workflow and simulator returned exit 0 despite selecting zero pytest items. No fixture was executed against either client."
+      },
+      {
+        "workflow_run_id": "52316817811",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316817811",
+        "conclusion": "success",
+        "classification": "zero_tests_executed_false_green",
+        "pytest_collected": 832,
+        "pytest_selected": 0,
+        "pytest_summary": "no tests ran in 0.06s",
+        "hive_summary": "suites=0 tests=0 failed=0",
+        "artifact_id": "18058433938",
+        "artifact_sha256": "f24dc19d0843e6f1d2f0830e841ac67ea421058b9ea6095d9405a287330e82be",
+        "detail": "The workflow and simulator returned exit 0 despite selecting zero pytest items. No fixture was executed against either client."
+      }
+    ]
   }
 }

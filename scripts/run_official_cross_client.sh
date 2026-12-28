@@ -15,8 +15,11 @@ TEST_PATTERN="${HIVE_TEST_PATTERN:-/(test_fcu_rewind_to_canonical_ancestor_above
 SIM_TIME_LIMIT="${HIVE_SIM_TIME_LIMIT:-20m}"
 
 mkdir -p "$OUT/logs"
-HIVE_SRC="$OUT/hive-source"
-HIVE_BIN="$OUT/hive"
+OUT="$(cd "$OUT" && pwd)"
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ethereum-engineering-hive.XXXXXX")"
+trap 'rm -rf "$WORK_DIR"' EXIT
+HIVE_SRC="$WORK_DIR/hive-source"
+HIVE_BIN="$WORK_DIR/hive"
 
 if ! command -v git >/dev/null 2>&1; then
   echo "git is required" >&2

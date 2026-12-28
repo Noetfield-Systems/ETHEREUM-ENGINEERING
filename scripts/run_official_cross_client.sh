@@ -129,8 +129,8 @@ out = pathlib.Path(os.environ["OUT"])
 path = out / "run-manifest.json"
 manifest = json.loads(path.read_text())
 log = (out / "hive-run.log").read_text(errors="replace")
-selected = [int(x) for x in re.findall(r"pytest-regex selected (\\d+) tests to run", log)]
-passed = [int(x) for x in re.findall(r"(?m)^.*?(\\d+) passed(?:,| in |$)", log)]
+selected = [int(x) for x in re.findall(r"pytest-regex selected (\d+) tests to run", log)]
+passed = [int(x) for x in re.findall(r"(?m)^.*?(\d+) passed(?:,| in |$)", log)]
 zero_selection = bool(re.search(r"pytest-regex selected 0 tests to run|no tests ran", log))
 has_selection = bool(selected) and all(x > 0 for x in selected)
 has_passed = any(x > 0 for x in passed)
@@ -144,7 +144,7 @@ manifest["result"] = {
     "zero_selection_detected": zero_selection,
     "evidence_valid": manifest["status"] == "passed"
 }
-path.write_text(json.dumps(manifest, indent=2) + "\\n")
+path.write_text(json.dumps(manifest, indent=2) + "\n")
 PY
 
 exit "$RUN_EXIT"

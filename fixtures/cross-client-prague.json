@@ -1,0 +1,39 @@
+{
+  "schema": "noetfield.evm-cross-client-local-fixture.v1",
+  "fork": "Prague",
+  "provenance": "Repository-owned transaction fixtures. storage_rollback uses the published EIP-140 runtime bytecode with Prague transaction gas accounting. This is not the execution-specs state-test corpus.",
+  "references": [
+    "https://eips.ethereum.org/EIPS/eip-140",
+    "https://eips.ethereum.org/EIPS/eip-2929"
+  ],
+  "cases": {
+    "transfer": {
+      "value_wei": 123,
+      "gas_limit": 21000,
+      "expected": {
+        "status": 1,
+        "gas_used": 21000,
+        "recipient_delta": 123
+      }
+    },
+    "revert": {
+      "runtime": "0x60006000fd",
+      "gas_limit": 50000,
+      "expected": {
+        "status": 0,
+        "gas_used": 21006
+      }
+    },
+    "storage_rollback": {
+      "runtime": "0x6c726576657274656420646174616000557f726576657274206d657373616765000000000000000000000000000000000000600052600e6000fd",
+      "gas_limit": 100000,
+      "storage_slot": 0,
+      "expected": {
+        "status": 0,
+        "gas_used": 43124,
+        "storage_before": 0,
+        "storage_after": 0
+      }
+    }
+  }
+}

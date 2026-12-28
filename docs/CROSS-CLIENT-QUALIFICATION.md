@@ -79,3 +79,9 @@ For independent readback, verify the manifest revisions, inspect the same test r
 - One EELS release and its fixture semantics; no claim about later forks/releases.
 - Container release tags are used for reproducibility. The run manifest records corresponding upstream commits; retain the complete logs and image metadata with the artifact for forensic replay.
 - No mainnet transactions, wallet operations, customer data, external network actions by the tested clients, or paid infrastructure are required.
+
+## First harness attempt and correction (2026-12-28)
+
+The first GitHub Actions attempt (`52314902701`) did **not** start Hive or either execution client. The prerequisite checks passed, the pinned Hive source was fetched and compiled, and the manifest was written, but the runner exited 127 because a relative output path was interpreted from inside the Hive source checkout. The artifact confirms that no fixture test result exists for this attempt. This is a harness failure, not a Geth/Reth divergence or a client failure.
+
+The runner was corrected in commit `35d545ed6c78a9be19fa824b7244b6999d23eecb`: the evidence output path is normalized to an absolute path, while the temporary Hive source checkout and executable are created under a temporary work directory outside the evidence artifact. A retry is required. The failed run and its artifact remain part of the audit trail; do not relabel them as a pass.

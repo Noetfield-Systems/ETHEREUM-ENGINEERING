@@ -89,3 +89,15 @@ The runner was corrected in commit `35d545ed6c78a9be19fa824b7244b6999d23eecb`: t
 A second attempt (`52315875574`) confirmed that the absolute-path correction worked: Hive compiled and launched, and the artifact no longer included its source checkout. The command then exited 2 because this Hive revision does not define `--logdir`; its supported output option is `--results-root`. Again, no simulator/client fixture ran. Commit `471b72ac33e47596d74f36de1415c7716820acf8` replaces that flag with the documented option. The next CI attempt must be inspected independently.
 
 A third attempt (`52316032607`) passed the earlier path and CLI checks, then Hive exited 1 with `lstat clients: no such file or directory`. Hive resolves its `clients/` and `simulators/` build contexts relative to the Hive repository root; the runner had invoked the binary from the product repository. Commit `a3801459b6ce9ca6f74187720c91f96e065b0c4c` now runs Hive with the pinned Hive checkout as its working directory while retaining absolute config and results paths. No client containers or EELS fixture results were produced by the third attempt.
+
+## False-green test-filter attempts (2026-12-28)
+
+The first three corrected-run workflows completed with GitHub Actions conclusion `success`, but artifact inspection established that **zero pytest items were executed**. These runs are not qualification evidence and must not be cited as successful client comparisons:
+
+| Workflow | Hive / pytest observation | Artifact SHA-256 |
+|---|---|---|
+| [52316173825](https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316173825) | Collected 832; regex selected 0; `no tests ran`; Hive reported suites=0, tests=0, failed=0. | `88dc219f16428f8513491fcb38a2c168607e7d367b50f9696f35dd4e9a956693` |
+| [52316206389](https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316206389) | Collected 832; regex selected 0; `no tests ran`; Hive reported suites=0, tests=0, failed=0. | `ec39a9e4158846b78307500c498126257da1eb50ec7f0dba646988b3aa75ccd5` |
+| [52316817811](https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52316817811) | Collected 832; regex selected 0; `no tests ran`; Hive reported suites=0, tests=0, failed=0. | `f24dc19d0843e6f1d2f0830e841ac67ea421058b9ea6095d9405a287330e82be` |
+
+The reason is a pattern-interface mismatch. Hive interprets `--sim.limit` as a `suite-regex/test-regex` pair, and the EELS `pytest-regex` plugin evaluates the same string against pytest item IDs. The earlier slash-wrapped expression required a trailing slash after the selected test-name text and matched no item. The runner now uses a Hive suite selector and a test-ID selector, and fails closed unless the log shows a non-zero selection and a positive pytest pass summary. It also records the selection and pass counts in the run manifest. The corrected filter still requires an actual run and artifact review before any parity statement.

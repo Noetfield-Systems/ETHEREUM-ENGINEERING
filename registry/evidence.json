@@ -1,6 +1,6 @@
 {
   "schema": "specialist.evidence.v2",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-28",
   "native": {
     "title": "Native PyEVM qualification",
     "scope": "Executed a local EVM transfer and checked recipient balance, receipt identity and fee arithmetic; one client only.",
@@ -35,5 +35,25 @@
     ],
     "divergences": 0,
     "limitations": "Two local cases; PyEVM observed baseline rather than official execution-spec expected results. Not a full client or fork qualification."
+  },
+  "official_eels_cross_client": {
+    "status": "configured_execution_pending",
+    "pull_request": 3,
+    "source_sha": "19cd2ef2e429d6daf57cc54110c9300aba691ba6",
+    "workflow_run_id": "52314902701",
+    "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52314902701",
+    "conclusion": null,
+    "implementations": [
+      "Geth v1.17.12",
+      "Reth v2.12.1"
+    ],
+    "execution_specs": "tests@v21.0.3",
+    "hive_commit": "28abc34dfd2a8199560f0faee3a847a411b88ab4",
+    "selected_cases": [
+      "test_fcu_rewind_to_canonical_ancestor_above_finalized",
+      "test_logs_follow_reorg",
+      "test_tx_reorg_shared_dropped_postponed_added"
+    ],
+    "limitations": "Workflow was in progress when this entry was written. No per-client fixture result or cross-client parity claim established. Upgrade only after artifact readback and independent review."
   }
 }

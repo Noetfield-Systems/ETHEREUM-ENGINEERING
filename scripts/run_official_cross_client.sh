@@ -91,14 +91,17 @@ echo "Clients: Geth $GETH_RELEASE ($GETH_SHA); Reth $RETH_RELEASE ($RETH_SHA)"
 echo "Fixture filter: $TEST_PATTERN"
 
 set +e
-"$HIVE_BIN" \
-  --config "$ROOT/fixtures/official-reorg-hive.yaml" \
-  --sim "$SIMULATOR" \
-  --sim.limit "$TEST_PATTERN" \
-  --sim.timelimit "$SIM_TIME_LIMIT" \
-  --results-root "$OUT/logs" \
-  --docker.pull \
-  --docker.output 2>&1 | tee "$OUT/hive-run.log"
+(
+  cd "$HIVE_SRC"
+  "$HIVE_BIN" \
+    --config "$ROOT/fixtures/official-reorg-hive.yaml" \
+    --sim "$SIMULATOR" \
+    --sim.limit "$TEST_PATTERN" \
+    --sim.timelimit "$SIM_TIME_LIMIT" \
+    --results-root "$OUT/logs" \
+    --docker.pull \
+    --docker.output
+) 2>&1 | tee "$OUT/hive-run.log"
 RUN_EXIT=${PIPESTATUS[0]}
 set -e
 

@@ -1,0 +1,14 @@
+# Immutable release tags selected for this bounded regression run.
+# The associated upstream commit IDs and release dates are recorded in
+# docs/CROSS-CLIENT-QUALIFICATION.md and the generated run manifest.
+- client: go-ethereum
+  build_args:
+    tag: v1.17.12
+
+- client: reth
+  build_args:
+    tag: v2.12.1
+
+- simulator: ethereum/eels/consume-reorg
+  build_args:
+    tag: v21.0.3

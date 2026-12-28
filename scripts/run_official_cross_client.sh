@@ -96,7 +96,7 @@ set +e
   --sim "$SIMULATOR" \
   --sim.limit "$TEST_PATTERN" \
   --sim.timelimit "$SIM_TIME_LIMIT" \
-  --logdir "$OUT/logs" \
+  --results-root "$OUT/logs" \
   --docker.pull \
   --docker.output 2>&1 | tee "$OUT/hive-run.log"
 RUN_EXIT=${PIPESTATUS[0]}

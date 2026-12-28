@@ -1,0 +1,54 @@
+name: Official EELS cross-client reorg qualification
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/run_official_cross_client.sh'
+      - 'fixtures/official-reorg-hive.yaml'
+      - '.github/workflows/official-cross-client.yml'
+      - 'docs/CROSS-CLIENT-QUALIFICATION.md'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/run_official_cross_client.sh'
+      - 'fixtures/official-reorg-hive.yaml'
+      - '.github/workflows/official-cross-client.yml'
+      - 'docs/CROSS-CLIENT-QUALIFICATION.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  official-eels-reorg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Go for pinned Hive revision
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+
+      - name: Verify runner prerequisites
+        run: |
+          go version
+          docker version
+          git --version
+
+      - name: Run pinned EELS fixtures against Geth and Reth
+        run: bash scripts/run_official_cross_client.sh artifacts/official-cross-client
+
+      - name: Upload reproducible execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-eels-cross-client-${{ github.run_id }}
+          path: artifacts/official-cross-client/
+          if-no-files-found: warn
+          retention-days: 30

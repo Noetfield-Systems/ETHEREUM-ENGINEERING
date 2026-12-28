@@ -2,7 +2,10 @@ name: Cross-client native execution
 on:
   push:
     branches: [main]
-    paths: ['labs/cross_client.py', '.github/workflows/cross-client.yml']
+    paths: ['labs/cross_client.py', 'fixtures/cross-client-prague.json', 'workbench.py', '.github/workflows/cross-client.yml']
+  pull_request:
+    branches: [main]
+    paths: ['labs/cross_client.py', 'fixtures/cross-client-prague.json', 'workbench.py', '.github/workflows/cross-client.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,4 +35,5 @@ jobs:
           name: cross-client-receipt
           path: |
             cross-client-receipt.json
+            fixtures/cross-client-prague.json
             upstream-download.sha256

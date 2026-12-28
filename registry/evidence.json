@@ -37,7 +37,7 @@
     "limitations": "Two local cases; PyEVM observed baseline rather than official execution-spec expected results. Not a full client or fork qualification."
   },
   "official_eels_cross_client": {
-    "status": "runner_failure_corrected_retry_pending",
+    "status": "hive_cli_flag_corrected_retry_pending",
     "pull_request": 3,
     "source_sha": "19cd2ef2e429d6daf57cc54110c9300aba691ba6",
     "workflow_run_id": "52314902701",
@@ -54,7 +54,7 @@
       "test_logs_follow_reorg",
       "test_tx_reorg_shared_dropped_postponed_added"
     ],
-    "limitations": "No client execution has been completed. The failed first attempt was a runner path error before Hive execution. A corrected retry is required. This is neither parity evidence nor a client divergence.",
+    "limitations": "No client execution has been completed. The first two attempts failed in harness setup before simulator execution (relative binary output path; then unsupported --logdir flag). A corrected retry is required; neither attempt is parity evidence or a client divergence.",
     "attempts": [
       {
         "workflow_run_id": "52314902701",
@@ -65,8 +65,18 @@
         "artifact_id": "18058577395",
         "artifact_sha256": "a8b8c1975e33af3b26258bf0909c1702bbbc66500dd5d7030994140057d29e09",
         "detail": "go build output path was relative and resolved from within the pinned Hive source directory; Hive was not launched and no client fixture results were generated."
+      },
+      {
+        "workflow_run_id": "52315875574",
+        "workflow_run_url": "https://github.com/Noetfield-Systems/ETHEREUM-ENGINEERING/actions/runs/52315875574",
+        "conclusion": "failure",
+        "failure_class": "unsupported_hive_cli_flag_before_simulator_execution",
+        "exit_code": 2,
+        "artifact_id": "18059335922",
+        "artifact_sha256": "f4c8cb0a39ff3d9f71bae48100510d6b3daa3df05f181485f7844fbbd99a2f50",
+        "detail": "Hive compiled and launched, then rejected --logdir; this pinned Hive revision uses --results-root. No simulator or client fixture tests ran."
       }
     ],
-    "harness_fix_commit": "35d545ed6c78a9be19fa824b7244b6999d23eecb"
+    "harness_fix_commit": "471b72ac33e47596d74f36de1415c7716820acf8"
   }
 }

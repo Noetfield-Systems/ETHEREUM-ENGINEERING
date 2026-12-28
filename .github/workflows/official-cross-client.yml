@@ -16,6 +16,10 @@ on:
       - 'docs/CROSS-CLIENT-QUALIFICATION.md'
   workflow_dispatch:
 
+concurrency:
+  group: official-eels-cross-client-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
